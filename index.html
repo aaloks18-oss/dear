@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Day</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe6f2;
+            padding: 50px;
+        }
+        img {
+            width: 200px;
+            height: auto;
+            margin-bottom: 20px;
+	    border-radius: 50px;
+  		border: 3px solid red;
+ 		 transition: box-shadow 0.3s ease;
+
+        }
+        img:hover {
+  	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+	}
+
+
+        h1 {
+            color: #d63384;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            position: relative;
+        }
+        #yes {
+            background-color: #28a745;
+            color: white;
+        }
+        #no {
+            background-color: #dc3545;
+            color: white;
+            position: absolute; /* Allows it to move freely */
+        }
+    </style>
+</head>
+<body>
+    <img src="C:\Users\tarke\Downloads\web page\photo.png" alt="Teddy Bear"> <!-- Replace with your image path -->
+    <h1>Will you be my Valentine?</h1>
+    <button id="yes">Yes</button>                                  
+    <button id="no">No</button>
+
+    <script>
+        const noButton = document.getElementById('no');
+        const yesButton = document.getElementById('yes');
+
+        // Function to move the "No" button randomly on hover
+        noButton.addEventListener('mouseover', () => {
+            const maxX = window.innerWidth - noButton.offsetWidth;
+            const maxY = window.innerHeight - noButton.offsetHeight;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            noButton.style.left = randomX + 'px';
+            noButton.style.top = randomY + 'px';
+        });
+
+        // Optional: Make it move on click too, for extra prankiness
+        noButton.addEventListener('click', (e) => {
+            e.preventDefault(); // Prevent actual click
+            const maxX = window.innerWidth - noButton.offsetWidth;
+            const maxY = window.innerHeight - noButton.offsetHeight;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            noButton.style.left = randomX + 'px';
+            noButton.style.top = randomY + 'px';
+        });
+
+
+        // "Yes" button can just show a fun message
+        yesButton.addEventListener('click', () => {
+            window.location.href = 'sing.html';
+        });
+    </script>
+</body>
+</html>
